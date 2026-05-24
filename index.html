@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anoka County Growers Association | Blaine &amp; Coon Rapids, MN</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #b5390c;
+    --red-light: #e04e1a;
+    --green: #3d6b2f;
+    --green-light: #5a9e45;
+    --straw: #f5f0e0;
+    --white: #ffffff;
+    --text: #2b2b2b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Open Sans', sans-serif; color: var(--text); background: var(--straw); }
+  h1,h2,h3 { font-family: 'Merriweather', serif; }
+
+  /* NAV */
+  header {
+    background: var(--green);
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,.3);
+  }
+  .logo { color: var(--white); font-family: 'Merriweather', serif; font-size: 1.1rem; line-height: 1.2; }
+  .logo span { color: #a8d98a; font-size: .75rem; display: block; font-weight: 400; letter-spacing: .5px; }
+  nav a {
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    margin-left: 24px;
+    font-size: .86rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    transition: color .2s;
+  }
+  nav a:hover { color: #a8d98a; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(150deg, var(--green) 0%, #4a8238 55%, var(--green-light) 100%);
+    color: var(--white);
+    padding: 85px 5% 75px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    padding: 5px 16px;
+    border-radius: 4px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 18px; font-weight: 900; }
+  .hero p { font-size: 1.1rem; opacity: .9; max-width: 540px; margin: 0 auto 36px; line-height: 1.75; }
+  .btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: .92rem;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: .3px;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .btn-red { background: var(--red); color: var(--white); }
+  .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.65); }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* MARKETS */
+  .markets { background: var(--white); padding: 70px 5%; }
+  .section-tag { color: var(--red); font-size: .78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 10px; }
+  .markets h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--green); margin-bottom: 14px; }
+  .markets > p { line-height: 1.75; color: #555; max-width: 640px; margin-bottom: 44px; }
+  .market-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+  .market-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    background: var(--straw);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .market-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,.1); }
+  .market-header {
+    background: var(--green);
+    color: var(--white);
+    padding: 18px 22px;
+  }
+  .market-header h3 { font-family: 'Merriweather', serif; font-size: 1.05rem; margin-bottom: 4px; }
+  .market-header .day-badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .market-body { padding: 20px 22px; }
+  .market-detail { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: .88rem; color: #4a4a4a; }
+  .market-detail .icon { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; }
+
+  /* ABOUT */
+  .about { background: var(--straw); padding: 70px 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); color: var(--green); margin-bottom: 16px; }
+  .about p { line-height: 1.75; color: #4a4a4a; margin-bottom: 14px; }
+  .about-visual {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+    border-radius: 14px;
+    padding: 44px 36px;
+    color: var(--white);
+    text-align: center;
+  }
+  .about-visual .rating { font-family: 'Merriweather', serif; font-size: 3.5rem; font-weight: 900; color: #a8d98a; }
+  .about-visual .rating-lbl { font-size: .85rem; opacity: .85; margin-bottom: 28px; display: block; }
+  .about-stat { margin-top: 18px; }
+  .about-stat .n { font-family: 'Merriweather', serif; font-size: 2rem; font-weight: 700; }
+  .about-stat .l { font-size: .82rem; opacity: .8; }
+  .about-divider { width: 50px; height: 2px; background: rgba(255,255,255,.2); margin: 20px auto; }
+
+  /* WHO WE ARE */
+  .who { background: var(--white); padding: 70px 5%; }
+  .who h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--green); margin-bottom: 16px; }
+  .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin-top: 36px; }
+  .who-card {
+    padding: 28px 22px;
+    background: var(--straw);
+    border-radius: 10px;
+    border-top: 4px solid var(--green);
+  }
+  .who-card .icon { font-size: 2rem; margin-bottom: 12px; }
+  .who-card h3 { font-family: 'Merriweather', serif; font-size: 1rem; color: var(--green); margin-bottom: 8px; }
+  .who-card p { font-size: .87rem; line-height: 1.65; color: #555; }
+
+  /* CTA */
+  .cta { background: linear-gradient(135deg, var(--red) 0%, #8b2909 100%); color: var(--white); text-align: center; padding: 75px 5%; }
+  .cta h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 14px; }
+  .cta p { opacity: .9; max-width: 500px; margin: 0 auto 34px; font-size: 1.05rem; line-height: 1.7; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-white { background: var(--white); color: var(--red); }
+
+  /* CONTACT STRIP */
+  .contact-strip {
+    background: var(--green);
+    color: var(--white);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 36px;
+    padding: 36px 5%;
+    text-align: center;
+  }
+  .cs-item .cs-lbl { font-size: .72rem; text-transform: uppercase; letter-spacing: 1.2px; color: #a8d98a; font-weight: 700; margin-bottom: 5px; }
+  .cs-item .cs-val { font-size: .92rem; }
+  .cs-item a { color: var(--white); text-decoration: none; }
+  .cs-item a:hover { color: #a8d98a; }
+
+  footer { background: #111; color: rgba(255,255,255,.5); text-align: center; padding: 22px 5%; font-size: .8rem; }
+
+  .preview-banner { background: #1a1a1a; color: #f0c040; text-align: center; padding: 10px; font-size: .8rem; font-weight: 600; letter-spacing: .5px; }
+
+  @media(max-width: 700px) {
+    .about { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-banner">SITE PREVIEW — Proposed redesign for Anoka County Growers Association</div>
+
+<header>
+  <div class="logo">Anoka County Growers<span>Supporting Local Health &amp; Community</span></div>
+  <nav>
+    <a href="#markets">Markets</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Blaine &amp; Coon Rapids, MN</div>
+  <h1>Bringing Farm Fresh<br>Food to Your Community</h1>
+  <p>The Anoka County Growers Association runs weekly farmers markets at multiple locations. Find us at Blaine (Saturdays &amp; Tuesdays) and Coon Rapids (Wednesdays).</p>
+  <div class="hero-btns">
+    <a href="tel:+17637532076" class="btn btn-red">Call (763) 753-2076</a>
+    <a href="#markets" class="btn btn-outline">View Market Locations</a>
+  </div>
+</div>
+
+<section id="markets" class="markets">
+  <span class="section-tag">Our Markets</span>
+  <h2>Three Locations, Every Week</h2>
+  <p>We gather weekly at multiple sites across Anoka County so fresh, locally grown food is never far from where you live.</p>
+  <div class="market-grid">
+    <div class="market-card">
+      <div class="market-header">
+        <h3>Blaine Farmer's Market</h3>
+        <span class="day-badge">Saturdays</span>
+      </div>
+      <div class="market-body">
+        <div class="market-detail"><span class="icon">📍</span><span>St. Timothy's Catholic Church<br>707 – 89th Ave NE, Blaine, MN 55434</span></div>
+        <div class="market-detail"><span class="icon">🕗</span><span>Saturdays starting June 20, 2026<br>8:00 AM – Noon</span></div>
+      </div>
+    </div>
+    <div class="market-card">
+      <div class="market-header">
+        <h3>Blaine Farmer's Market</h3>
+        <span class="day-badge">Tuesdays</span>
+      </div>
+      <div class="market-body">
+        <div class="market-detail"><span class="icon">📍</span><span>St. Timothy's Catholic Church<br>707 – 89th Ave NE, Blaine, MN 55434</span></div>
+        <div class="market-detail"><span class="icon">🕒</span><span>Tuesdays starting June 23, 2026<br>3:00 PM – 6:00 PM</span></div>
+      </div>
+    </div>
+    <div class="market-card">
+      <div class="market-header">
+        <h3>Coon Rapids Farmer's Market</h3>
+        <span class="day-badge">Wednesdays</span>
+      </div>
+      <div class="market-body">
+        <div class="market-detail"><span class="icon">📍</span><span>Coon Rapids Ice Center<br>11000 Crooked Lake Blvd NW, Coon Rapids, MN 55433</span></div>
+        <div class="market-detail"><span class="icon">🕒</span><span>Wednesdays starting June 24, 2026<br>3:00 PM – 6:00 PM</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="who" class="who">
+  <span class="section-tag">Who We Are</span>
+  <h2>Growers, Makers &amp; Community</h2>
+  <p style="line-height:1.75;color:#555;max-width:640px;">The Anoka County Growers Association is a cooperative of local and rural farmers plus a variety of unique vendors who come together each week to bring the best of Anoka County to you.</p>
+  <div class="who-grid">
+    <div class="who-card">
+      <div class="icon">🌾</div>
+      <h3>Produce Vendors</h3>
+      <p>Local and rural vegetable and fruit farmers who grow, harvest, clean, sort, and sell fresh produce weekly.</p>
+    </div>
+    <div class="who-card">
+      <div class="icon">💐</div>
+      <h3>Specialty Vendors</h3>
+      <p>Cut flowers, canned goods, baked treats, and handmade products that bring variety and joy to every market.</p>
+    </div>
+    <div class="who-card">
+      <div class="icon">🏘️</div>
+      <h3>Community Mission</h3>
+      <p>Our vision: bring fresh food to market. Our mission: serve local food deserts with freshly grown fruits, vegetables, and homemade goods.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="about-text">
+    <span class="section-tag">Our Story</span>
+    <h2>Support Your Health &amp; Community</h2>
+    <p>We are a mixture of local and rural vegetable and fruit farmers who gather weekly at four sites to sell freshly grown produce and artisan goods at markets throughout Anoka County.</p>
+    <p>Whether you're looking for seasonal vegetables, fresh fruit, or something unique and handmade, you'll find it at one of our markets every week.</p>
+    <a href="tel:+17637532076" class="btn btn-red" style="margin-top:10px;">Call (763) 753-2076</a>
+  </div>
+  <div class="about-visual">
+    <div class="rating">4.4★</div>
+    <span class="rating-lbl">Google Rating</span>
+    <div class="about-divider"></div>
+    <div class="about-stat">
+      <span class="n">17</span>
+      <span class="l">Customer Reviews</span>
+    </div>
+    <div class="about-stat">
+      <span class="n">3</span>
+      <span class="l">Market Locations</span>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Visit a Market Near You</h2>
+  <p>Three locations, multiple days a week — there's never been an easier time to buy local, eat fresh, and support Anoka County growers.</p>
+  <div class="cta-row">
+    <a href="tel:+17637532076" class="btn btn-white">Call (763) 753-2076</a>
+    <a href="mailto:skgolyer@gmail.com" class="btn btn-outline">Email Us</a>
+  </div>
+</div>
+
+<div id="contact" class="contact-strip">
+  <div class="cs-item">
+    <div class="cs-lbl">Phone</div>
+    <div class="cs-val"><a href="tel:+17637532076">(763) 753-2076</a></div>
+  </div>
+  <div class="cs-item">
+    <div class="cs-lbl">Email</div>
+    <div class="cs-val"><a href="mailto:skgolyer@gmail.com">skgolyer@gmail.com</a></div>
+  </div>
+  <div class="cs-item">
+    <div class="cs-lbl">Blaine Market</div>
+    <div class="cs-val">707 89th Ave NE<br>Blaine, MN 55434</div>
+  </div>
+  <div class="cs-item">
+    <div class="cs-lbl">Coon Rapids Market</div>
+    <div class="cs-val">11000 Crooked Lake Blvd NW<br>Coon Rapids, MN 55433</div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Anoka County Growers Association &mdash; Blaine &amp; Coon Rapids, MN &mdash; <a href="tel:+17637532076" style="color:#5a9e45;">(763) 753-2076</a></p>
+</footer>
+
+</body>
+</html>
